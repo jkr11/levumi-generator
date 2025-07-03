@@ -8,3 +8,15 @@ wheels/
 
 # Virtual environments
 .venv
+
+anleitung/_minted*
+anleitung/*.tex
+anleitung/*.aux
+anleitung/*.log
+anleitung/*.out
+anleitung/*.toc
+anleitung/*.fls
+anleitung/*.fdb_latexmk
+anleitung/minted*
+
+*.docx
