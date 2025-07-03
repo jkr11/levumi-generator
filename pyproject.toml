@@ -1,0 +1,27 @@
+[project]
+name = "levumi-utils"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "jkr11", email = "113939131+jkr11@users.noreply.github.com" }
+]
+requires-python = ">=3.12"
+dependencies = []
+
+[tool.ruff]
+indent-width = 2
+line-length = 100
+
+[tool.ruff.format]
+quote-style = "single"
+indent-style = "space"
+docstring-code-format = true
+
+
+[project.scripts]
+levumi-utils = "levumi_utils:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
