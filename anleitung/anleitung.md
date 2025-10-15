@@ -87,6 +87,13 @@ Zuletzt müssen für alle Tests eine ausführliche *Beschreibung*, eine *Kurzbes
 \includegraphics[width=0.9\textwidth]{Optionen3.png}
 \end{figure}
 
+
+Nachdem alle Eigenschaften Definiert wurden, können nun die Start und Endseite sowie die eigentlichen Daten des Tests hochgeladen werden. Die Start und Endseite sind optional und können übersprungen werden. (!TODO!) In Levumi werden zur Angabe der Daten `.csv` Dateien verwendet. Diese können nun über den Fragen tab hochgeladen werden. Wie die items in die `.csv`-datei eingetragen werden müssen, wird im nächsten Kapitel erklärt.
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{hochladen.png}
+\end{center}
+
 ### Generelle Hinweise zu Dateien und CSVs
 
 - Die Dateinamen dürfen keine Sonder- und Leerzeichen enthalten bzw. Leerzeichen mit "_" ersetzen.
@@ -147,7 +154,7 @@ Multiple Choice Tests bestehen aus einer Instruktion (Text- oder bildbasiert) un
 \end{figure}
 
 
-### Variante 1: Bild mit und ohne beschreibung
+### Inhalt der csvs
 
 
 | Spalte     | Inhalt                                                   | Beispiel
@@ -159,29 +166,39 @@ Multiple Choice Tests bestehen aus einer Instruktion (Text- oder bildbasiert) un
 | **Spalte 5** | Falsche Lösungen - werden als `|` separierte List angegeben       | Maus\|Pferd\|Hase
  
 
-In der zweiten Variante kann das Bild ausgelassen werden und nur das Textfeld als Item verwendet werden. Insbesondere kann hier __html__ verwendet werden, um den Text zu formattieren.
+Die Bilder und Instruktionen können jeweils Separat oder zusammen angegeben werden. Im `.csv` format dann wie folgt:
+
+```
+Kategorie;Bild1.png;Instruktion;Lösung;Option1|Option2|Option3|Option4
+```
+
+Zuerst werden die hmtl optionen für Textbasierte Tests erläutert:
 
 ### html-optionen
 
+`html` erlaubt die formattierug von text durch die verwendung von `tags`. Grundsätzlich sind tags wie folgt aufgebaut: Das `<tag>` öffnet den tag, in dem tag werden die optionen gesetzt. Mit `</tag>` wird der tag wieder geschlossen. Zwischen dem Tag kann ein zu formattierender Satz, Wörter oder Buchstaben stehen. In Levumi ist außerdem die `class` option in den tags erlaubt. Im folgenden wird gezeigt, wie der Text in die `.csv` geschrieben werden muss. Darunter werden die Ergebnisse in einem Levumi Item angezeigt. Die Antwortmöglichkeiten `0` und `1` dienen dazu, die Formattierung zu vergleichen. Wichtig: Inline-Styles wie style="color:red" werden derzeit nicht unterstützt.
+
 Gründsätzlich stehen hier die tags `<b> </b>`und `<it></it>` zur verfügung.
+
+\newpage
 
 - **Fettdruck**:  
   ```html
   <b>Fetter Text</b>
   ```
 
-  \begin{center}
-  \textbf{Fetter Text}
-  \end{center}
+\begin{center}
+\includegraphics[width=0.9\textwidth]{FetterText.png}
+\end{center}
 
 - **Kursiv**:
   ```html
   <i>Kursiver Text</i>
   ```
   
-  \begin{center}
-  \textit{Kursiver Text}
-  \end{center}
+\begin{center}
+\includegraphics[width=0.9\textwidth]{KursiverText.png}
+\end{center}
 
 
 Es ist möglich, den Text verschieden einzufärben. Hierbei kommen die Vordefinierten Farben der Bootstrapklassen (explain) zum Einsatz. Dies geschieht über den `<span class='...'></span>`{.html} tag. Das hier gezeigte `'` wird mit `Shift #` geschrieben.
@@ -190,105 +207,157 @@ Zum beispiel kann ein Wort rot gefärbt werden über
 
 - **Farbe (rot)**:
   ```html
-  <span class="text-danger">Roter Text</span>
+  <span class='text-danger'>Roter Text</span>
   ```
-  \begin{center}
-  \textcolor{red}{Roter Text}
-  \end{center}
+\begin{center}
+\includegraphics[width=0.9\textwidth]{RoterText.png}
+\end{center}
 
 Auch können einzelne Silben oder Buchstaben verändert werden: 
 
 - **Farbe (blau, mit Silben)**:
   ```html
-  <span class="text-primary">Bl</span>au<span class="text-primary">er</span>
+  <span class='text-primary'>Bl</span>au<span class='text-primary'>er</span>
   ```
   
-  \begin{center}
-  \textcolor{blue}{Bl}au\textcolor{blue}{er} Text
-  \end{center}
+\begin{center}
+\includegraphics[width=0.9\textwidth]{BlaueSilben.png}
+\end{center}
 
-
-<span style="color:orange"><b>Wichtig:</b></span> Inline-Styles wie style="color:red" werden derzeit nicht unterstützt.
 
 Weiterhin kann für jedes Item die Schriftgrösse eingestellt werden. Dies ist unabhängig von der Schriftgrösse des Benutzers.
 
-Dies geschieht ebenfalls über den class tag. Zur auswahl stehen `levumi-s`, `levumi-l`, `levumi-xl`, `levumi-2xl` bis `levumi-7xl`.
+Dies geschieht ebenfalls über den class tag. Zur auswahl stehen `levumi-l`, `levumi-xl` und `levumi-2xl` bis `levumi-7xl`.
 
-- **Größe 7xl**:
+- **Größe 5xl**:
   ```html
-  <span class=\"levumi-7x\">Sehr grosser Text</span>
+  <span class='levumi-5xl'>levumi-5xl</span>
   ```
-  \begin{center}
-  {\LARGE Sehr grosser Text}
-  \end{center}
+\begin{center}
+\includegraphics[width=0.9\textwidth]{5xlblau.png}
+\end{center}
 
 Dies kann auch fließend mit den Farben kombinert werden: 
 
 - **Größe 7xl mit Farbe**:
   ```html
-  <span class=\"text-danger levumi-7xl\">Sehr grosser roter Text</span>
+  <span class='text-danger levumi-7xl'>levumi-7xl</span>
   ```
-  \begin{center}
-  \textcolor{red}{\LARGE Sehr grosser roter Text}
-  \end{center}
+\begin{center}
+\includegraphics[width=0.9\textwidth]{7xlrot.png}
+\end{center}
 
-Einige Beispiele:
-```
-Säugetiere;bild1.png;Welches Tier siehst du?;Kalb;Maus|Katze|Pferd
-```
-ergiebt
+
+### Verwendung von Bildern
+
+Falls Bilder verwendet werden, können diese als `.png` Dateien hochgeladen werden. Dabei sollte beachtet werden, dass die Größe pro Datei `50kb` nicht übersteigt. Wenn z.B. die Zeile `;Instruktion1.png;Lösung.png;Option1.png|Option2.png` in der `.csv` verwendet wird, müssen die 4 Dateien auf Levumi hochgeladen werden. Nach dem hochladen der `.csv` Datei erscheint der Dialog zum hochladen der Bilder:
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{assets.png}
+\end{center}
+
+Hier müssen alle verwendeten Bilder hochgeladen werden, sollten Dateien fehlen wird dies vom System mitgeteilt. Hier können keine Ordner abgelegt werden, aber es können mehrere Bilder per drag and drop gleichzeitig verschoben werden.
+
+### Einige vollständige Beispiele:
+
+- **Bild mit Beschreibung und Antwortmöglichkeiten**
+
+  ```
+  Säugetiere;bild1.png;Welches Tier siehst du?;Kalb;Maus|Katze|Pferd
+  ```
+  ergiebt
 \begin{center}
 \includegraphics[width=0.25\textwidth]{example1.png}
 \end{center}
 
-```
-;;<b class='text-danger'>sehen</b>;Ja;Nein|{"text":"Vielleicht", "styles":"btn-danger"}
+- **Text mit htmlformattierung und gefärbten Antworten**
+  ```
+  ;;<b class='text-danger'>sehen</b>;Ja;Nein|{"text":"Vielleicht", "styles":"btn-danger"}
                                           |{"text":"Ich weiß nicht", "styles":"btn-success"}
-```
+  ```
 
 \begin{center}
 \includegraphics[width=0.9\textwidth]{example2.png} 
 \end{center}
 
-```
-5;pb4_bett.png;(Bett, T);{"text":"Hinten","index":3};{"text":"Vorne","index":1}|{"text":"Mitte","index":2}|{"text":"Gar nicht","styles":"btn-danger","index":4}|{"text":"Ich weiß nicht!","styles":"btn-danger","index":5}
-```
+- **Bild mit Beschreibung und formattierten Antworten**
+  ```
+  5;pb4_bett.png;(Bett, T);{"text":"Hinten","index":3};{"text":"Vorne","index":1}
+                          |{"text":"Mitte","index":2}|{"text":"Gar nicht","styles":"btn-danger","index":4}
+                          |{"text":"Ich weiß nicht!","styles":"btn-danger","index":5}
+  ```
 
-(Hier bild)
+  (Hier bild)
+
+### evtl noch eines mit Bildern als Antwort.
 
 ### Lehrertest: 
 Wenn die Option `"Keyboard verwenden"` aktiviert ist, zeigt es das item wie folgt an:
-```
-5;<span class='levumi-7xl'>sehr</span>;;"1";"0"
-```
-\begin{center}
-\includegraphics[width=0.9\textwidth]{example_lehrertest.png}
-\end{center}
-Damit ist die Tastatureingabe über die Tasten `1` für Richtig und `0` für Falsch möglich.
+- **Text mit Keyboard verwenden**
+  ```
+  5;<span class='levumi-7xl'>sehr</span>;;"1";"0"
+  ```
+  \begin{center}
+  \includegraphics[width=0.9\textwidth]{example_lehrertest.png}
+  \end{center}
+  Damit ist die Tastatureingabe über die Tasten `1` für Richtig und `0` für Falsch möglich. Die Tasten werden von Levumi automatisch so formattiert, wenn `"1"` und `"0"` eingegeben werden.
 
-
-
-Für den Multiple Choice test können derzeit das "Anzeige"-Bild und dann die Antwort-bilder hochgeladen werden, z.B. kann das Anzeigebild eine Sammlung an Objekten zeigen und die Antwortbilder die gezeigte Anzahl entweder als normale Zahl order Repräsentation (z.B. Würfel) darstellen.
-
-Das Csv-Format hier ist wie folgt:
-```
-Kategorie;Anzeige-Bild-name;Richtiges-Antwort-Bild;Bild1,Bild2,Bild3,Bild4
-```
-Wobei die Antwortbilder normalerweise z.B. aus Würfel 1-6 ausgewählt werden, und die Falschen Bilder (Bild1, ... ) genau die sind die nicht die Korrekte Lösung sind.
-
-Wichtig: Die Falschen Antworten müssen mit normalem `","` getrennt werden.
-
+\newpage
 ## Audio / Bilder
 
-!TODO!
+Das Testformat `Audio/Bild` funktioniert generell genauso wie das Multiple Choice format, nur dass hier die Frage im Audioformat gestellt wird, und die Antwortmöglichkeiten als Bild gegeben werden. Auch Textbasierte Instruktionen können hier verwendet werden. Die Audiodateien werden grundsätzlich als `.mp3` Datei angegeben, welche nicht mehr als `15kb/s` haben sollten. Diese müssen genau wie die Bilder dem Editor hinzugefügt werden.
+
+\begin{center}
+\includegraphics[width=0.9\textwidth]{audiotestformat.png}
+\end{center}
+
+
+
+Die `.csv` ist hier wie folgt aufgebaut:
+
+| Spalte     | Inhalt                                                   | Beispiel
+|------------|----------------------------------------------------------|-----------
+| **Spalte 1** | Kategorie                                                         | Schwierigkeit2
+| **Spalte 2** | *(Optional)* Textfeld - Beschreibung, Instruktion oder leer       | Satz 6
+| **Spalte 3** | Pfad zur audiodatei                                               | audio6.mp3
+| **Spalte 4** | Pfad zum Bild der Korrekten Lösung                                | bild1.png
+| **Spalte 5** | Falsche Lösungen - werden als `,` separierte List angegeben       | bild3.png
+
+Beispiel für eine korrekte Zeile: (Hier müssen die Falschen Lösungen noch durch `,` getrennt werden.)
+
+```
+Dimension 1;Satz 6;audio6.mp3;levumi1.gif;bild1.png,bild5.png,bild3.png
+```
+
+Effiziente erstellung der Audiodateien wird in (????) beschrieben.
+
 
 ## Textaufgabe
 
-!TODO!
+Textaufgaben erweitern die Matheaufgaben mit freien Textaufgaben, z.B. Kombinatorikaufgaben.
+
+Die `.csv` ist wie folgt aufgebaut:
+
+
+| Spalte     | Inhalt                                                   | Beispiel
+|------------|----------------------------------------------------------|-----------
+| **Spalte 1** | Kategorie                                                         | Addition
+| **Spalte 2** | Textfeld - Beschreibung, Instruktion oder Aufgabe                 | Was ist 3 mal 5?
+| **Spalte 3** | Kurzfassung der Aufgabe zur Anzeige in der Auswertung                                               | 3 + 5
+| **Spalte 4** | Lösung der Aufgabe                                | 8
+
+Im validen `csv`-format:
+
+```
+Addition ohne Zehnerübergang;Wieviel ist 3 plus 5?;3 + 5;8
+```
+
 
 ## Blitzlesen
 
-?TODO?
+Das `Blitzlesen` folgt den gleichen Regeln und dem gleichen Format wie der Multiple-choice Test. Der einziger Unterschied ist die erweiterung der CSV um die Zeile 6, mit der eine Zeitbeschränkung in Milisekunden angegeben werden kann. Nachdem diese Zeit abläuft, springt der Test automatisch zum nächsten Item.
+
+| **Spalte 6** | Zeit, für die das Item angezeigt werden soll, in Millisekunden. | 1500
 
 \newpage
 # Automatisches generieren von Tests mit vielen Items
@@ -299,7 +368,7 @@ Um das bauen der Tests zu beschleunigen wurde unter anderem die levumi-utils Bib
 
 Hier werden 4??? verschiedene Testarten größtenteils automatisiert generiert:
 
-### Fall 1: Komplett automatisch generierte Tests
+## Fall 1: Komplett automatisch generierte Tests
 
 Gerade Mathetests mit vielen items (~1000) eignen sich, automatisch generiert zu werden. Alle Mathaufgaben haben die folgende Form: 2 Zahlen und die operation sind gegeben, die dritte Zahl muss ermittelt werden. Diese müssen wir trotzdem der CSV als Lösung hinzufügen.
 
@@ -345,7 +414,16 @@ for _ in range(100):
     elif op == "*":
         problems_weighted.add((i, "*", j, i * j))
 ```
-### Fall 2: Erstellung aufgrund vorgefertigter Daten
+
+```python
+def ohne_zehnerübergang_addition(i, j):
+    return (j < 10 or i < 10) and (i % 10 + j % 10) < 10
+
+
+def ohne_zehnerübergang_subtraktion(i, j):
+    return (i < 10 or j < 10) and (i % 10 - j % 10) >= 0
+```
+## Fall 2: Erstellung aufgrund vorgefertigter Daten
 
 Hierbei sehen wir uns ein beispiel an, bei dem Silbenlesen in Pseudowörtern geübt werden soll. Hierbei haben wir vorgegeben, dass alle Pseudowörter immer Silben der länge 2 haben. Insbesondere sollen diese Pseudowörter auf 3 arten wiedergegeben werden: In normaler Schrift, mit den Silben abwechselnd fett und normal gedruckt und in Rot-Blauer silbenschrift.
 In diesem Beispiel sind die Daten bereits vorgegeben, und eine Basis csv (Vorgabe.csv) vorhanden. Diese ist wie folgt aufgebaut:
@@ -379,7 +457,7 @@ with open("mkout.csv", "w") as file:
       file.write(f'{kat}_{length};;{htmlsize};"1";"0"\n')
 ```
 
-### Fall 3: Erstellung von Audiotests
+## Fall 3: Erstellung von Audiotests
 
 Auch für das erstellen von Audiotests eignet sich LU. Anstatt die items einzeln einzusprechen, können wir dies in einem Bruchteil der Zeit automatisch generieren. Unter anderem unterstützen die Sprachmodelle auch verschiedene Akzente, Sprachen etc... falls gewünscht.
 
