@@ -1,5 +1,5 @@
 [project]
-name = "levumi-utils"
+name = "levumi"
 version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
@@ -7,7 +7,9 @@ authors = [
     { name = "jkr11", email = "113939131+jkr11@users.noreply.github.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "html5lib>=1.1",
+]
 
 [tool.ruff]
 indent-width = 2
