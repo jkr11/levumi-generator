@@ -17,13 +17,13 @@ COLORS_TO_HTML = {
 }
 
 FONT_SIZES = {
-  "1" : "levumi-xl",
-  "2" : "levumi-2xl",
-  "3" : "levumi-3xl",
-  "4" : "levumi-4xl",
-  "5" : "levumi-5xl",
-  "6" : "levumi-6xl",
-  "7" : "levumi-7xl"
+  '1': 'levumi-xl',
+  '2': 'levumi-2xl',
+  '3': 'levumi-3xl',
+  '4': 'levumi-4xl',
+  '5': 'levumi-5xl',
+  '6': 'levumi-6xl',
+  '7': 'levumi-7xl',
 }
 
 
@@ -75,21 +75,23 @@ def _add_size(html: str, css_class: str) -> str:
 
   return str(soup)
 
-def _levumi_size(html : str, size : int | str):
+
+def _levumi_size(html: str, size: int | str):
   if isinstance(size, int):
     if 1 < size <= 7:
-      return _add_size(html, f"levumi-{size}xl")
+      return _add_size(html, f'levumi-{size}xl')
     elif size == 1:
-      return _add_size(html, "levumi-xl")
+      return _add_size(html, 'levumi-xl')
     else:
-      raise ValueError(f"size not supported: {size}")
+      raise ValueError(f'size not supported: {size}')
   elif isinstance(size, str):
-    if size == "l":
-      return _add_size(html, "levumi-l")
-    elif size == "m": # does this exist?
-      return _add_size(html, "levumi-m")
+    if size == 'l':
+      return _add_size(html, 'levumi-l')
+    elif size == 'm':  # does this exist?
+      return _add_size(html, 'levumi-m')
   else:
-    raise ValueError(f"Only supports size : str|int but was {size} : {__class__(size)}")
+    raise ValueError(f'Only supports size : str|int but was {size}')
+
 
 def _sentence_to_words(sentence: str) -> list[str]:
   """
@@ -183,6 +185,11 @@ def _bold_syllables(syllables: list[str], order: str = 'random') -> str:
 
   return html_output
 
+def _bold_span(text: str) -> str:
+  """
+  Wraps text in a <b></b>.
+  """
+  return f"<b>{text}</b>."
 
 def _color_span(text: str, color: str) -> str:
   """
@@ -195,15 +202,19 @@ def _color_span(text: str, color: str) -> str:
   else:
     return f"<span class='{color.lower()}'>{text}</span>"
 
+
 @DeprecationWarning
-def is_valid_html(text : str) -> bool:
-  soup = BeautifulSoup(text, 'html.parser')
+def is_valid_html(text: str) -> bool:
+  soup = BeautifulSoup(text, 'html.parser') # Beautiful soup autorcorrects
   return text == str(soup)
 
-def validate_html(text : str) -> None:
+
+def validate_html(text: str) -> None:
   import html5lib
+
   html5parser = html5lib.HTMLParser(strict=True)
   html5parser.parseFragment(text)
+
 
 def red(text: str) -> str:
   return _color_span(text, 'RED')
