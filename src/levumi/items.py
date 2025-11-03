@@ -179,8 +179,8 @@ class multipleChoiceItem(LevumiItem):
         f'image_path must be as follows: Name.Extension, where extension is int [.JPG, .PNG, .GIF] but was {image_path}'
       )
     _, ext = split
-    if ext not in ['JPG, PNG, GIF']:
-      raise ValueError(f'file extension must be in [.JPG, .PNG, .GIF] but was .{ext}')
+    if ext.lower() not in ['jpg' , 'png' , 'gif']:
+      raise ValueError(f'file extension must be in [.jpg, .png, .gif] but was .{ext}')
 
   def __str__(self) -> str:
     return str(self.to_item_tuple())
