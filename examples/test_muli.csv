@@ -1,26 +1,20 @@
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>8 (4) 2 9</b>;H;E|Z|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>6 6 8 (5)</b>;E;Z|H|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>4 (4) 9 8</b>;H;E|Z|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>7 (8) 0 8</b>;H;E|Z|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>(3) 4 9 8</b>;T;E|Z|H
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>3 7 2 (4)</b>;E;Z|H|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>3 6 4 (3)</b>;E;Z|H|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>3 1 (3) 1</b>;Z;E|H|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>(9) 7 5 3</b>;T;E|Z|H
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>2 (0) 5 5</b>;H;E|Z|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>2 9 (8) 1</b>;Z;E|H|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>8 7 4 (7)</b>;E;Z|H|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>5 5 6 (2)</b>;E;Z|H|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>6 0 (3) 9</b>;Z;E|H|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>7 1 (5) 5</b>;Z;E|H|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>9 3 3 (6)</b>;E;Z|H|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>5 8 (8) 8</b>;Z;E|H|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>3 1 3 (2)</b>;E;Z|H|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>(8) 8 4 4</b>;T;E|Z|H
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>(3) 3 5 2</b>;T;E|Z|H
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>3 0 0 (5)</b>;E;Z|H|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>(4) 2 1 9</b>;T;E|Z|H
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>1 4 5 (3)</b>;E;Z|H|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>7 (4) 3 0</b>;H;E|Z|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>1 0 5 (9)</b>;E;Z|H|T
-?;;Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>(6) 1 4 9</b>;T;E|Z|H
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>(1)0 9 7</b></span><span class="levumi-7xl">.</span>;T;H|Z|E
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>(6)4 4 3</b></span><span class="levumi-7xl">.</span>;T;Z|H|E
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>6 9 7(9)</b></span><span class="levumi-7xl">.</span>;E;Z|H|T
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>8 2 2(3)</b></span><span class="levumi-7xl">.</span>;E;T|Z|H
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>2 2 0(9)</b></span><span class="levumi-7xl">.</span>;E;T|Z|H
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>(4)0 5 0</b></span><span class="levumi-7xl">.</span>;T;Z|H|E
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>8 8 8(2)</b></span><span class="levumi-7xl">.</span>;E;Z|T|H
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>(8)5 6 7</b></span><span class="levumi-7xl">.</span>;T;H|E|Z
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>(4)5 3 4</b></span><span class="levumi-7xl">.</span>;T;Z|H|E
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>8(3)2 6</b></span><span class="levumi-7xl">.</span>;H;T|Z|E
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>1 7(8)7</b></span><span class="levumi-7xl">.</span>;Z;H|E|T
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>5(1)2 7</b></span><span class="levumi-7xl">.</span>;H;T|E|Z
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>6 2(1)6</b></span><span class="levumi-7xl">.</span>;Z;E|H|T
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>7(1)2 0</b></span><span class="levumi-7xl">.</span>;H;T|Z|E
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>6 8 6(6)</b></span><span class="levumi-7xl">.</span>;E;T|Z|H
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>(3)0 6 1</b></span><span class="levumi-7xl">.</span>;T;H|Z|E
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>8 7 2(4)</b></span><span class="levumi-7xl">.</span>;E;T|Z|H
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>(1)4 1 1</b></span><span class="levumi-7xl">.</span>;T;Z|E|H
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>8(8)7 6</b></span><span class="levumi-7xl">.</span>;H;Z|E|T
+?;;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>1 5(2)1</b></span><span class="levumi-7xl">.</span>;Z;E|H|T

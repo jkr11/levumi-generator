@@ -1,16 +1,23 @@
 import random
-from levumi.items import multipleChoiceItem
 from levumi.math import digit
 import levumi.items as li
 import levumi.constants as lc
+from levumi.util import circle_digit
+import levumi.html_utils as lhtml
 
+ALL_NUMS = lc.TWO_DIGIT_NUMS + lc.THREE_DIGIT_NUMS + lc.FOUR_DIGIT_NUMS
 
-NUMPAD = False
+STELLEN_2 = ['E', 'Z']
+STELLEN_3 = ['E', 'Z', 'H']
+STELLEN_4 = ['E', 'Z', 'H', 'T']
 
-output_file = 'SWZ4test2.csv'
+STELLEN_4_LANG = ['Einer', 'Zehner', 'Hundert', 'Tausend']
 
-STELLEN = ['E', 'Z', 'H', 'T']
-
+LEN_TO_DIGITS = {
+  2: STELLEN_2,
+  3: STELLEN_3,
+  4: STELLEN_4,
+}
 
 DIGIT_TO_INDEX = {
   'E': 0,
@@ -19,16 +26,10 @@ DIGIT_TO_INDEX = {
   'T': 3,
 }
 
-N = 2
-if NUMPAD:
-  N = 81
-  output_file = 'SWZ4Numpad.csv'
-
-zahlen = list(range(10, 100))
-random.shuffle(zahlen)
+DIGIT_TO_STR_INDEX : dict[int,int] = {3: 0, 2: 1, 1: 2, 0: 3}
 
 
-def stelle(x: int, s: str):
+def stelle(x: int, s: str) -> int:
   s = s.lower()
   if s == 'e':
     return digit(x, 0)
@@ -42,13 +43,13 @@ def stelle(x: int, s: str):
     raise ValueError(f'{s} not supported')
 
 
-def stellen(n):
+def stellen(n) -> tuple[int, int]:
   z = digit(n, 1)
   e = digit(n, 0)
   return z, e
 
 
-def item(num : int, stelle : int) -> multipleChoiceItem:
+def item(num: int, stelle: int) -> li.multipleChoiceItem:
   z, e = stellen(num)
   kat = 'Kat1' if stelle == 'e' else 'Kat2'
   if stelle == 'e':
@@ -63,7 +64,7 @@ def item(num : int, stelle : int) -> multipleChoiceItem:
   return li.multipleChoiceItem(kat, question=question, correct_answer=correct, false_answers=false)
 
 
-def numpad(num, stelle):
+def numpad(num, stelle) -> li.textaufgabeItem:
   z, e = stellen(num)
   kat = 'Kat1' if stelle == 'e' else 'Kat2'
   corr_str = ''
@@ -76,55 +77,32 @@ def numpad(num, stelle):
     correct = str(z)
     corr_str = f'({z}){e}'
 
-  return [kat, question, corr_str, correct]
+  return li.textaufgabeItem(kat, question, corr_str, correct)
 
 
-def insert_in_str(s: str, i: int, lo: str, hi: str) -> str:
-  output = s[:i] + lo + s[i] + hi + s[i + 1 :]
-  return output
-
-
-def insert_in_list(s: list[str], i: int, lo: str, hi: str) -> list[str]:
-  s.reverse()  # todo: fix
-  output = s[:i] + [lo + s[i] + hi] + s[i + 1 :]
-  output.reverse()
-  return output
-
-
-def multiitem(num, s = None) -> multipleChoiceItem:
+def multiitem(num, s=None) -> li.multipleChoiceItem:
+  STELLEN = LEN_TO_DIGITS[len(str(num))]
   if s is None:
     s = random.choice(STELLEN)
-  numstr = list(str(num))
-  index = DIGIT_TO_INDEX[s]
-  numlist = insert_in_list(numstr, index, '(', ')')
-  formatted = ' '.join([k for k in numlist])
+  numstr = str(num)
+  index = len(numstr) - 1 - DIGIT_TO_INDEX[s]
+  formatted = circle_digit(numstr, index)
 
-  question = f"Welche Stelle ist eingekreist: <br> <b class='levumi-7xl'>{formatted}</b>"
-  false_answers = STELLEN.copy()
-  false_answers.remove(s)
-  correct_answer = s
-  return multipleChoiceItem("?", question=question, correct_answer=correct_answer, false_answers=false_answers)
-
-
-def build(num, stelle):
-  if NUMPAD:
-    return numpad(num, stelle)
-  else:
-    return item(num, stelle)
+  question = (
+    f'Welche Stelle ist eingekreist: <br> {lhtml._levumi_size(lhtml._bold_span(formatted), 7)}'
+  )
+  false_answers = li.false_answer(STELLEN, s, rand=True)
+  return li.multipleChoiceItem(
+    '?', question=question, correct_answer=s, false_answers=false_answers
+  )
 
 
-einer = []
-zehner = []
+if __name__ == '__main__':
+  filename = 'examples/test_muli.csv'
 
-for i in range(0, N):
-  einer.append(build(random.choice(lc.TWO_DIGIT_NUMS), 'e'))
-  zehner.append(build(random.choice(lc.TWO_DIGIT_NUMS), 'z'))
+  items = []
+  for i in range(20):
+    it = multiitem(random.choice(ALL_NUMS))
+    items.append(it)
 
-all_items = einer + zehner
-random.shuffle(all_items)
-
-filename = "examples/test_muli.csv"
-
-for i in range(5):
-  it = multiitem(random.choice(lc.FOUR_DIGIT_NUMS))
-  it.write(filename)
+  li.write_items(items, filename=filename, mode='w')
