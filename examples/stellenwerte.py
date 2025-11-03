@@ -98,7 +98,7 @@ def multiitem(num, s=None) -> li.multipleChoiceItem:
 
 
 if __name__ == '__main__':
-  filename = 'examples/test_muli.csv'
+  filename = 'examples/output/test_muli.csv'
 
   items = []
   for i in range(20):
