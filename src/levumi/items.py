@@ -3,6 +3,7 @@ from abc import abstractmethod, ABC
 from enum import Enum
 import levumi.html_utils as html_utils
 from levumi.constants import EMPTY_CHAR_U2003
+import random
 
 
 class MathOperator(str, Enum):
@@ -19,7 +20,7 @@ class MathOperator(str, Enum):
     elif self == MathOperator.mul:
       return int.__mul__
     else:
-      return int.__floordiv__  # floordiv, no math ops with fractions
+      return int.__floordiv__  # floordiv, no math ops with fractions yet
 
 
 class LevumiItem(ABC):
@@ -30,6 +31,21 @@ class LevumiItem(ABC):
   def __str__(self) -> str: ...
 
   def write(self, filename: str, mode: str = 'a') -> None:
+    """
+    Writes an LevumiItem to a csv file. We write the text directly to files as to prevent quote errors.
+
+    Params:
+
+      filename: Needs to be of the form name.csv, no other extensions allowed.
+
+      mode: whether to append to an existing file or to overwrite from the beginning.
+    """
+    _, ext = filename.split(".")
+    if ext not in ["csv"]:
+      raise ValueError(f"Can only write to csv files, but was {filename} with extension {ext}")
+    if '\n' in "".join(it for it in self.to_item_tuple()):
+      raise ValueError("Items must not contain newline characters.")
+
     itemstr = ';'.join(it for it in self.to_item_tuple()) + '\n'
     if mode not in ['a', 'w']:
       raise ValueError("mode not in append ('a') or write ('w')")
@@ -108,7 +124,7 @@ class multipleChoiceItem(LevumiItem):
     if isinstance(category, str):
       self.category = category
 
-    self.validate_image_path(image_path)  # TODO: write as one validaion function?
+    self.validate_image_path(image_path)  # TODO: write as one validation function?
     self.image_path = image_path
 
     self.validate_question(question)
@@ -178,7 +194,7 @@ class textaufgabeItem(LevumiItem):
   category: str
   question: str
   shorthand: str
-  correct_answer: str | int
+  correct_answer: Union[int, str]
 
   def __init__(self, category='', question='', shorthand='', correct_answer=''):
     self.category = category
@@ -186,6 +202,8 @@ class textaufgabeItem(LevumiItem):
       raise ValueError('Textaufgaben müssen eine Frage enthalten.')
     self.question = question
     self.shorthand = shorthand
+    if correct_answer == '':
+      raise ValueError('Textaufgabe müssen eine korrekte Antwort enthalten.')
     self.correct_answer = correct_answer
 
   def to_item_tuple(self):
@@ -203,6 +221,31 @@ def anonymous_index_answer(index: int) -> str:
   return to_indexed_answer(EMPTY_CHAR_U2003, index)
 
 
-def write_items(items: List[LevumiItem], filename: str) -> None:
+def false_answer(all_answers: list, correct_answer, rand=False) -> list:
+  """
+  Splits the correct answer from the false answers
+
+  Returns: A list of false answers.
+  """
+  false_answers = all_answers.copy()
+  false_answers.remove(correct_answer)
+  if rand:
+    random.shuffle(false_answers)
+  return false_answers
+
+
+def write_items(items: List[LevumiItem], filename: str, mode='a') -> None:
+  """
+  Writes a list of LevumiItems to a csv file.  
+  """
+  _, ext = filename.split(".")
+  if ext not in ["csv"]:
+    raise ValueError(f"Filename may not have any other extension than .csv, but was {filename} with extension .{ext}")
+  if len(items) == 0:
+    return
+  if mode == 'w':
+    items[0].write(filename=filename, mode='w') # overwrites the first file, write all others in append.
+    if len(items) > 1:
+      items = items[1:]
   for item in items:
-    item.write(filename, mode='a')
+    item.write(filename=filename, mode='a')
