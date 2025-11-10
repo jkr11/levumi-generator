@@ -1,4 +1,4 @@
-from typing import Union, List, Callable
+from typing import Union, List, Callable, Sequence
 from abc import abstractmethod, ABC
 from enum import Enum
 import levumi.html_utils as html_utils
@@ -25,7 +25,7 @@ class MathOperator(str, Enum):
 
 class LevumiItem(ABC):
   @abstractmethod
-  def to_item_tuple(self) -> List: ...
+  def to_item_tuple(self) -> List[str]: ...
 
   @abstractmethod
   def __str__(self) -> str: ...
@@ -84,8 +84,8 @@ class mathItem(LevumiItem):
     else:
       raise ValueError(f'pos must be in [1,2,3] but was {pos}')
 
-  def to_item_tuple(self):
-    return [self.category, self.position1, self.position2, str(self.operator.value), self.position3]
+  def to_item_tuple(self) -> List[str]:
+    return [str(self.category), str(self.position1), str(self.position2), str(self.operator.value), str(self.position3)]
 
   def __str__(self):
     total_op = ''
@@ -145,7 +145,7 @@ class multipleChoiceItem(LevumiItem):
       raise ValueError('At least one false answer must be provided')
     self.false_answers = false_answers
 
-  def to_item_tuple(self):  # -> list[Any]:
+  def to_item_tuple(self) -> List[str]:
     false_answer_string = '|'.join([str(f) for f in self.false_answers])
     item = [
       str(self.category),
@@ -206,7 +206,7 @@ class textaufgabeItem(LevumiItem):
       raise ValueError('Textaufgabe müssen eine korrekte Antwort enthalten.')
     self.correct_answer = correct_answer
 
-  def to_item_tuple(self):
+  def to_item_tuple(self) -> List[str]:
     return [str(self.category), self.question, self.shorthand, str(self.correct_answer)]
 
   def __str__(self) -> str:
@@ -233,8 +233,8 @@ def false_answer(all_answers: list, correct_answer, rand=False) -> list:
     random.shuffle(false_answers)
   return false_answers
 
-
-def write_items(items: List[LevumiItem], filename: str, mode='a') -> None:
+# Need covariant Sequence here for inheritance, use a TypeVar if any change should make this mutable
+def write_items(items: Sequence[LevumiItem], filename: str, mode='a') -> None:
   """
   Writes a list of LevumiItems to a csv file.  
   """
