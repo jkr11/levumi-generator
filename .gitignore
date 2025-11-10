@@ -25,3 +25,5 @@ anleitung/minted*
 *.gif
 *.jpg
 *.jpeg
+
+/testoutput/
