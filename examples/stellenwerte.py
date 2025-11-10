@@ -105,4 +105,4 @@ if __name__ == '__main__':
     it = multiitem(random.choice(ALL_NUMS))
     items.append(it)
 
-  li.write_items(items, filename=filename, mode='w')
+  li.write_items(items=items, filename=filename, mode='w')

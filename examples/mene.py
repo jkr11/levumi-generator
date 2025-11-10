@@ -14,6 +14,8 @@ def build_items(directory: str) -> List[li.multipleChoiceItem]:
   for filename in kat_files:
     pattern = r'(\d+)._?(\d)'
     match = re.search(pattern, filename)
+    if match is None:
+      raise ValueError(f'No match of form Kat_ found in file: {filename}')
     category = match.group(1)
     amount = match.group(2)
     correct_amount = int(amount)
