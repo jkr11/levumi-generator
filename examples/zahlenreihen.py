@@ -1,5 +1,4 @@
 import levumi.items as li
-import levumi.constants as lc
 import random
 
 CATEGORY_MAP = {
@@ -47,7 +46,7 @@ def gen_items(category: int) -> list[li.multipleChoiceItem]:
     triple_str[op - 1] = '_'
 
     other_nums = [
-      li.to_indexed_answer(str(a), 1)
+      li.Buttons.indexed_button(str(a), 1)
       for a in list(range(1, 11))
       if a != correct_answer and a not in triple
     ]
@@ -60,7 +59,7 @@ def gen_items(category: int) -> list[li.multipleChoiceItem]:
         str(category),
         '',
         question(q_text),
-        li.to_indexed_answer(str(correct_answer), 1),
+        li.Buttons.indexed_button(str(correct_answer), 1),
         false_answers,
       )
     )

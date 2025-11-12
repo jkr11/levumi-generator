@@ -1,3 +1,6 @@
+from levumi.html_utils import _bold_span
+
+
 @DeprecationWarning
 def circle_digit(s: str, i: int, space=True) -> str:
   sp = ' ' if space else ''
@@ -17,6 +20,10 @@ def circle_digit(s: str, i: int, space=True) -> str:
     return res1 + ll[i] + res2
 
 
+def bold_index(s: str, i: int) -> str:
+  return s[:i] + _bold_span(s[i]) + s[i + 1 :]
+
+
 def insert_in_str(s: str, i: int, lo: str, hi: str) -> str:
   return s[:i] + lo + s[i] + hi + s[i + 1 :]
 
@@ -25,66 +32,66 @@ def insert_in_list(s: list[str], i: int, lo: str, hi: str) -> list[str]:
   return s[:i] + [lo + s[i] + hi] + s[i + 1 :]
 
 
-from PIL import Image, ImageDraw, ImageFont
+# probably not optimal
+def create_circled_digit_image(number: int, nth: int, output_path='circled_digit.png', fullpath=False) -> str:
+  """
+  Create a PNG image of a number with the nth digit circled using Matplotlib.
+  Digits are evenly spaced and always the same visual size regardless of the number length.
+  """
+  import matplotlib.pyplot as plt
+  from matplotlib.patches import Ellipse
+  import os
+  name = os.path.basename(output_path)
+  text = str(number)
+  nth = nth + 1
+  if nth < 1 or nth > len(text):
+    raise ValueError(f"nth={nth} is out of range for number '{text}'")
 
-def create_image_with_circled_digits(
-    number, digits_to_circle, 
-    font_path="arial.ttf", 
-    font_size=80,
-    circle_padding_ratio=0.15
-):
-    number_str = str(number)
-    num_digits = len(number_str)
+  fontsize = 80
+  spacing = 20
+  ellipse_color = 'black'
+  ellipse_width = 22
+  ellipse_height = 2.2
+  y_pos = 0
 
-    try:
-        font = ImageFont.truetype(font_path, font_size)
-    except IOError:
-        font = ImageFont.load_default()
+  total_digits = len(text)
+  x_positions = [i * spacing for i in range(total_digits)]
 
-    dummy_img = Image.new("RGB", (1, 1))
-    dummy_draw = ImageDraw.Draw(dummy_img)
-    bbox = dummy_draw.textbbox((0, 0), "0", font=font)
-    digit_width = int(bbox[2] - bbox[0])
-    digit_height = int(bbox[3] - bbox[1])
+  fig, ax = plt.subplots(figsize=(total_digits * 0.8 + 1, 2))
+  ax.set_facecolor('white')
+  ax.set_xlim(min(x_positions) - spacing, max(x_positions) + spacing)
+  ax.set_ylim(-1.5, 1.5)
+  ax.axis('off')
 
-    circle_padding = int(font_size * circle_padding_ratio)
-    spacing = digit_width + int(font_size * 0.1)
+  for i, (x, ch) in enumerate(zip(x_positions, text)):
+    ax.text(
+      x,
+      y_pos,
+      ch,
+      ha='center',
+      va='center',
+      fontsize=fontsize,
+      fontweight='bold',
+      family='monospace',
+    )
 
-    image_width = num_digits * spacing
-    image_height = digit_height + 2 * circle_padding
-    image = Image.new("RGB", (image_width, image_height), "white")
+    if i + 1 == nth:
+      ellipse = Ellipse(
+        (x, y_pos + 0.175),
+        width=ellipse_width,
+        height=ellipse_height,
+        edgecolor=ellipse_color,
+        facecolor='none',
+        linewidth=4,
+      )
+      ax.add_patch(ellipse)
 
-    draw = ImageDraw.Draw(image)
-
-    y_text = (image_height - digit_height) // 2
-
-    digit_centers = []
-    for i, digit in enumerate(number_str):
-        x_text = i * spacing + (spacing - digit_width) // 2
-        draw.text((x_text, y_text), digit, font=font, fill="black")
-
-        center_x = x_text + digit_width / 2
-        center_y = y_text + digit_height / 2
-        digit_centers.append((center_x, center_y))
-
-    radius = (digit_height / 2) + circle_padding / 3
-    for idx in digits_to_circle:
-        if 0 <= idx < len(digit_centers):
-            cx, cy = digit_centers[idx]
-            draw.ellipse(
-                [cx - radius, cy - radius, cx + radius, cy + radius],
-                outline="red",
-                width=1
-            )
-
-    cropped_image = image.crop(image.getbbox())
-
-    return cropped_image
+  plt.savefig(output_path, bbox_inches='tight', pad_inches=0.1, dpi=200, transparent=True)
+  plt.close(fig)
+  print(f'Wrote circled digit image to {output_path}')
+  return output_path if fullpath else name
 
 
-if __name__ == "__main__":
-    number = 123456789
-    digits_to_circle = [2, 5, 7]
-    output_image = create_image_with_circled_digits(number, digits_to_circle)
-    output_image.save("testoutput/output_even_spacing.png", format="PNG")
-    output_image.show()
+if __name__ == '__main__':
+  create_circled_digit_image(2134, 4, '1.png')
+  create_circled_digit_image(123456789, 4)

@@ -2,10 +2,15 @@ import random
 from levumi.math import digit
 import levumi.items as li
 import levumi.constants as lc
-from levumi.util import circle_digit
+import levumi.util as lu
+from levumi.util import bold_index
 import levumi.html_utils as lhtml
 
+OUTPUT_PATH = "examples/bilder/stellenwerte/"
+
 ALL_NUMS = lc.TWO_DIGIT_NUMS + lc.THREE_DIGIT_NUMS + lc.FOUR_DIGIT_NUMS
+
+
 
 STELLEN_2 = ['E', 'Z']
 STELLEN_3 = ['E', 'Z', 'H']
@@ -26,7 +31,7 @@ DIGIT_TO_INDEX = {
   'T': 3,
 }
 
-DIGIT_TO_STR_INDEX : dict[int,int] = {3: 0, 2: 1, 1: 2, 0: 3}
+DIGIT_TO_STR_INDEX: dict[int, int] = {3: 0, 2: 1, 1: 2, 0: 3}
 
 
 def stelle(x: int, s: str) -> int:
@@ -54,12 +59,12 @@ def item(num: int, stelle: int) -> li.multipleChoiceItem:
   kat = 'Kat1' if stelle == 'e' else 'Kat2'
   if stelle == 'e':
     question = f"Welche Ziffer hat den Stellenwert Einer? <br> <b class='levumi-7xl'>{z} {e}</b>"
-    correct = li.anonymous_index_answer(2)
-    false = li.anonymous_index_answer(1)
+    correct = li.Buttons.empty_button(2)
+    false = li.Buttons.empty_button(1)
   else:
     question = f"Welche Ziffer hat den Stellenwert Zehner? <br> <b class='levumi-7xl'>{z} {e}</b>"
-    correct = li.anonymous_index_answer(1)
-    false = li.anonymous_index_answer(2)
+    correct = li.Buttons.empty_button(1)
+    false = li.Buttons.empty_button(2)
 
   return li.multipleChoiceItem(kat, question=question, correct_answer=correct, false_answers=false)
 
@@ -80,20 +85,25 @@ def numpad(num, stelle) -> li.textaufgabeItem:
   return li.textaufgabeItem(kat, question, corr_str, correct)
 
 
-def multiitem(num, s=None) -> li.multipleChoiceItem:
+def multiitem(num, s=None, image=True) -> li.multipleChoiceItem:
   STELLEN = LEN_TO_DIGITS[len(str(num))]
   if s is None:
     s = random.choice(STELLEN)
   numstr = str(num)
   index = len(numstr) - 1 - DIGIT_TO_INDEX[s]
-  formatted = circle_digit(numstr, index)
+  formatted = bold_index(numstr, index)
 
-  question = (
-    f'Welche Stelle ist eingekreist: <br> {lhtml._levumi_size(lhtml._bold_span(formatted), 7)}'
-  )
+  if image:
+    question = f'Welche Stelle ist eingekreist: <br> {lhtml._levumi_size(lhtml._bold_span(formatted), 7)}'  # TODO: we use images for testing right now.
+  else:
+    question = 'Welche Stelle ist eingekreist?'
   false_answers = li.false_answer(STELLEN, s, rand=True)
   return li.multipleChoiceItem(
-    '?', question=question, correct_answer=s, false_answers=false_answers
+    '1',
+    image_path=lu.create_circled_digit_image(num, index, OUTPUT_PATH+f'{num}_{index}.png') if image else '',
+    question=question,
+    correct_answer=s,
+    false_answers=false_answers,
   )
 
 
@@ -104,5 +114,4 @@ if __name__ == '__main__':
   for i in range(20):
     it = multiitem(random.choice(ALL_NUMS))
     items.append(it)
-
   li.write_items(items=items, filename=filename, mode='w')

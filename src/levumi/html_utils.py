@@ -187,9 +187,9 @@ def _bold_syllables(syllables: list[str], order: str = 'random') -> str:
 
 def _bold_span(text: str) -> str:
   """
-  Wraps text in a <b></b>.
+  Wraps text in a <b></b>
   """
-  return f"<b>{text}</b>."
+  return f"<b>{text}</b>"
 
 def _color_span(text: str, color: str) -> str:
   """

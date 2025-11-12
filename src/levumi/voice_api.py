@@ -20,11 +20,11 @@ async def elevenlabs_text_to_speech(word: str, output_location: str) -> None:
   """
   Converts a given word into speech using ElevenLabs Text-to-Speech API and saves it as an MP3 file.
 
-  ## Parameters:
+  Args:
       word (str): The text to convert into speech.
       output_location (str): The location to save the generated MP3 file.
 
-  ## Example:
+  Example:
     text_to_speech("Python", "Python.mp3")
 
   ### Acknowledgment:
@@ -46,11 +46,11 @@ async def edge_text_to_speech(word: str, output_location: str) -> None:
   """
   Converts a given word into speech using Edge TTS and saves it as an MP3 file.
 
-  ## Parameters:
+  Args:
       word (str): The text to convert into speech.
       output_location (str): The location to save the generated MP3 file.
 
-  ## Example:
+  Example:
       asyncio.run(text_to_speech("Python", "Python.mp3"))
 
   ### Acknowledgment:
