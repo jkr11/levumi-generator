@@ -1,4 +1,4 @@
-from typing import Union, List, Callable, Sequence
+from typing import Generator, Union, List, Callable, Sequence, TypeVar, Tuple, Any
 from abc import abstractmethod, ABC
 from enum import Enum
 import levumi.html_utils as html_utils
@@ -303,7 +303,7 @@ class Buttons:
     if style is not None:
       return f'{{"text" : "{answer}", "index": {index}}}'
     else:
-      return f'{{"text" : "{answer}", "index": {index}", "style":"{style}"}}'
+      return f'{{"text" : "{answer}", "index": {index}, "style":"{style}"}}'
 
   @classmethod
   def indexed_button(self, answer: str, index: int) -> str:
@@ -323,7 +323,9 @@ class Buttons:
     return self.button_template(answer, index, ButtonStyles.success.value)
 
 
-def false_answer(all_answers: list, correct_answer, rand=False) -> list:
+# completely handle rand over the frontend for multiple choice, but keep it here for
+# TODO: i think this function can be split into multiple ones
+def false_answer(all_answers: list, correct_answer, rand=False) -> Tuple[list, str]:
   """
   Splits the correct answer from the false answers
 
@@ -333,7 +335,22 @@ def false_answer(all_answers: list, correct_answer, rand=False) -> list:
   false_answers.remove(correct_answer)
   if rand:
     random.shuffle(false_answers)
-  return false_answers
+  return false_answers, correct_answer
+
+
+def false_answer_ordered(all_answers: list, correct_answer, reverse=False) -> Tuple[list, str]:
+  false_answers = all_answers.copy()
+  corr_ind = 0
+  if reverse:
+    false_answers = false_answers[::-1]
+  for i, ans in enumerate(false_answers):
+    if ans == correct_answer:
+      corr_ind = i
+
+  false_answers = [Buttons.indexed_button(ans, i + 1) for (i, ans) in enumerate(false_answers)]
+  correct_answer = false_answers[corr_ind]
+  false_answers.remove(correct_answer)
+  return false_answers, correct_answer
 
 
 # Need covariant Sequence here for inheritance, use a TypeVar if any change should make this mutable
@@ -364,3 +381,77 @@ def write_items(items: Sequence[LevumiItem], filename: str, mode='a') -> None:
       items = items[1:]
   for item in items:
     item.write(filename=filename, mode='a')
+
+
+# TODO: just use inheritance?
+T = TypeVar('T')
+
+
+class LevumiTest[T]:
+  """
+  Holds a List of [T]items.
+  """
+
+  items: List[T]
+
+  @abstractmethod
+  def read_test_from_csv(self, filename) -> None: ...
+
+
+# Todo: implement
+class Parser:
+  @classmethod
+  def parse_csv(cls, filename : str) -> Generator[List[str], Any, None]:
+    with open(filename, 'r') as f:
+      for line in f:
+        row = line.strip().split(';')
+        yield row
+
+  @classmethod
+  def parse_multiple_choice(cls, filename : str) -> List[multipleChoiceItem]:
+    items = []
+    for row in cls.parse_csv(filename):
+      assert len(row) == 5, 'Unidentified test: there must be exactly 5 rows for multiple choice'
+      category, image_name, question, correct_answer, false_answer_str = row
+      false_answers = false_answer_str.split('|')
+      items.append(
+        multipleChoiceItem(
+          category=category,
+          image_path=image_name,
+          question=question,
+          correct_answer=correct_answer,
+          false_answers=false_answers,
+        )
+      )
+    return items
+
+  @classmethod
+  def parse_mathe(cls, filename : str) -> List[mathItem]:
+    items = []
+    for row in cls.parse_csv(filename):
+      assert len(row) == 6
+      category, pos1, pos2, op, pos3, placeholder = row
+      items.append(
+        mathItem(
+          category=category,
+          position1=int(pos1),
+          position2=int(pos2),
+          position3=int(pos3),
+          operator=MathOperator[op],
+          pos=int(placeholder),
+        )
+      )
+    return items
+
+  @classmethod
+  def parse_audio(cls, filename : str) -> List[audioTestItem]: ...
+
+  @classmethod
+  def parse_textaufgabe(cls, filename : str) -> List[textaufgabeItem]: ...
+
+
+# TODO: implement conversions, for example from mc -> Textaufgabe.
+
+if __name__ == '__main__':
+  res = Parser.parse_multiple_choice(filename='examples/output/test_muli.csv')
+  print(res[0])
