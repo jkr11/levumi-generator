@@ -1,20 +1,15 @@
-1;5639_2.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>56<span class="levumi-7xl"><b>3</b></span>9</b></span>;Z;E|T|H
-1;6495_0.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b><span class="levumi-7xl"><b>6</b></span>495</b></span>;T;E|H|Z
-1;4744_1.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>4<span class="levumi-7xl"><b>7</b></span>44</b></span>;H;E|T|Z
-1;591_0.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b><span class="levumi-7xl"><b>5</b></span>91</b></span>;H;Z|E
-1;6908_0.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b><span class="levumi-7xl"><b>6</b></span>908</b></span>;T;Z|H|E
-1;2714_3.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>271<span class="levumi-7xl"><b>4</b></span></b></span>;E;Z|T|H
-1;7329_1.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>7<span class="levumi-7xl"><b>3</b></span>29</b></span>;H;Z|T|E
-1;100_2.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>10<span class="levumi-7xl"><b>0</b></span></b></span>;E;H|Z
-1;9170_1.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>9<span class="levumi-7xl"><b>1</b></span>70</b></span>;H;E|T|Z
-1;5663_0.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b><span class="levumi-7xl"><b>5</b></span>663</b></span>;T;H|E|Z
-1;4679_0.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b><span class="levumi-7xl"><b>4</b></span>679</b></span>;T;Z|E|H
-1;7890_0.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b><span class="levumi-7xl"><b>7</b></span>890</b></span>;T;E|Z|H
-1;4152_2.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>41<span class="levumi-7xl"><b>5</b></span>2</b></span>;Z;T|H|E
-1;1289_2.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>12<span class="levumi-7xl"><b>8</b></span>9</b></span>;Z;T|H|E
-1;5496_3.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>549<span class="levumi-7xl"><b>6</b></span></b></span>;E;Z|T|H
-1;8397_3.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>839<span class="levumi-7xl"><b>7</b></span></b></span>;E;Z|H|T
-1;3462_0.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b><span class="levumi-7xl"><b>3</b></span>462</b></span>;T;H|Z|E
-1;34_0.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b><span class="levumi-7xl"><b>3</b></span>4</b></span>;Z;E
-1;3125_1.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>3<span class="levumi-7xl"><b>1</b></span>25</b></span>;H;T|E|Z
-1;3860_2.png;Welche Stelle ist eingekreist: <br> <span class="levumi-7xl"><b>38<span class="levumi-7xl"><b>6</b></span>0</b></span>;Z;T|H|E
+1;6038_3.png;Welche Stelle ist eingekreist?;{"text" : "Einer", "index": 1, "style":"None"};{"text" : "Zehner", "index": 2, "style":"None"}|{"text" : "Hunderter", "index": 3, "style":"None"}|{"text" : "Tausender", "index": 4, "style":"None"}
+1;3139_2.png;Welche Stelle ist eingekreist?;{"text" : "Zehner", "index": 2, "style":"None"};{"text" : "Einer", "index": 1, "style":"None"}|{"text" : "Hunderter", "index": 3, "style":"None"}|{"text" : "Tausender", "index": 4, "style":"None"}
+1;5123_1.png;Welche Stelle ist eingekreist?;{"text" : "Hunderter", "index": 3, "style":"None"};{"text" : "Einer", "index": 1, "style":"None"}|{"text" : "Zehner", "index": 2, "style":"None"}|{"text" : "Tausender", "index": 4, "style":"None"}
+1;7793_3.png;Welche Stelle ist eingekreist?;{"text" : "Einer", "index": 1, "style":"None"};{"text" : "Zehner", "index": 2, "style":"None"}|{"text" : "Hunderter", "index": 3, "style":"None"}|{"text" : "Tausender", "index": 4, "style":"None"}
+1;9913_0.png;Welche Stelle ist eingekreist?;{"text" : "Tausender", "index": 4, "style":"None"};{"text" : "Einer", "index": 1, "style":"None"}|{"text" : "Zehner", "index": 2, "style":"None"}|{"text" : "Hunderter", "index": 3, "style":"None"}
+1;1232_1.png;Welche Stelle ist eingekreist?;{"text" : "H", "index": 3, "style":"None"};{"text" : "E", "index": 1, "style":"None"}|{"text" : "Z", "index": 2, "style":"None"}|{"text" : "T", "index": 4, "style":"None"}
+1;6698_3.png;Welche Stelle ist eingekreist?;{"text" : "E", "index": 1, "style":"None"};{"text" : "Z", "index": 2, "style":"None"}|{"text" : "H", "index": 3, "style":"None"}|{"text" : "T", "index": 4, "style":"None"}
+1;8643_2.png;Welche Stelle ist eingekreist?;{"text" : "Z", "index": 2, "style":"None"};{"text" : "E", "index": 1, "style":"None"}|{"text" : "H", "index": 3, "style":"None"}|{"text" : "T", "index": 4, "style":"None"}
+1;2144_1.png;Welche Stelle ist eingekreist?;{"text" : "H", "index": 3, "style":"None"};{"text" : "E", "index": 1, "style":"None"}|{"text" : "Z", "index": 2, "style":"None"}|{"text" : "T", "index": 4, "style":"None"}
+1;4556_3.png;Welche Stelle ist eingekreist?;{"text" : "E", "index": 1, "style":"None"};{"text" : "Z", "index": 2, "style":"None"}|{"text" : "H", "index": 3, "style":"None"}|{"text" : "T", "index": 4, "style":"None"}
+1;7844_1.png;Welche Stelle ist eingekreist?;{"text" : "Hunderter", "index": 3, "style":"None"};{"text" : "Einer", "index": 1, "style":"None"}|{"text" : "Zehner", "index": 2, "style":"None"}|{"text" : "Tausender", "index": 4, "style":"None"}
+1;8867_2.png;Welche Stelle ist eingekreist?;{"text" : "Zehner", "index": 2, "style":"None"};{"text" : "Einer", "index": 1, "style":"None"}|{"text" : "Hunderter", "index": 3, "style":"None"}|{"text" : "Tausender", "index": 4, "style":"None"}
+1;5081_2.png;Welche Stelle ist eingekreist?;{"text" : "Zehner", "index": 2, "style":"None"};{"text" : "Einer", "index": 1, "style":"None"}|{"text" : "Hunderter", "index": 3, "style":"None"}|{"text" : "Tausender", "index": 4, "style":"None"}
+1;510_1.png;Welche Stelle ist eingekreist?;{"text" : "Zehner", "index": 2, "style":"None"};{"text" : "Einer", "index": 1, "style":"None"}|{"text" : "Hunderter", "index": 3, "style":"None"}
+1;1283_0.png;Welche Stelle ist eingekreist?;{"text" : "Tausender", "index": 4, "style":"None"};{"text" : "Einer", "index": 1, "style":"None"}|{"text" : "Zehner", "index": 2, "style":"None"}|{"text" : "Hunderter", "index": 3, "style":"None"}

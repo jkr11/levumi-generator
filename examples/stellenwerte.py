@@ -6,23 +6,35 @@ import levumi.util as lu
 from levumi.util import bold_index
 import levumi.html_utils as lhtml
 
-OUTPUT_PATH = "examples/bilder/stellenwerte/"
+OUTPUT_PATH = 'examples/bilder/stellenwerte/'
 
 ALL_NUMS = lc.TWO_DIGIT_NUMS + lc.THREE_DIGIT_NUMS + lc.FOUR_DIGIT_NUMS
 
+STELLEN_DEZIMAL_1 = ['Zehntel']
+STELLEN_DEZIMAL_2 = STELLEN_DEZIMAL_1 + ['Hundertstel']
+STELLEN_DEZIMAL_3 = STELLEN_DEZIMAL_2 + ['Tausendstel']
+STELLEN_DEZIMAL_4 = STELLEN_DEZIMAL_3 + ['Zehntausendstel']
 
+DEZIMAL_TO_INDEX = {
+  'Z': 1,
+  'H': 2,
+  'T': 3,
+}
+
+STELLEN_2_LANG = ['Einer', 'Zehner']
+STELLEN_3_LANG = STELLEN_2_LANG + ['Hunderter']
+STELLEN_4_LANG = STELLEN_3_LANG + ['Tausender']
 
 STELLEN_2 = ['E', 'Z']
-STELLEN_3 = ['E', 'Z', 'H']
-STELLEN_4 = ['E', 'Z', 'H', 'T']
-
-STELLEN_4_LANG = ['Einer', 'Zehner', 'Hundert', 'Tausend']
+STELLEN_3 = STELLEN_2 + ['H']
+STELLEN_4 = STELLEN_3 + ['T']
 
 LEN_TO_DIGITS = {
   2: STELLEN_2,
   3: STELLEN_3,
   4: STELLEN_4,
 }
+
 
 DIGIT_TO_INDEX = {
   'E': 0,
@@ -54,6 +66,7 @@ def stellen(n) -> tuple[int, int]:
   return z, e
 
 
+@DeprecationWarning
 def item(num: int, stelle: int) -> li.multipleChoiceItem:
   z, e = stellen(num)
   kat = 'Kat1' if stelle == 'e' else 'Kat2'
@@ -69,6 +82,7 @@ def item(num: int, stelle: int) -> li.multipleChoiceItem:
   return li.multipleChoiceItem(kat, question=question, correct_answer=correct, false_answers=false)
 
 
+# TODO: convert to multiitem answer
 def numpad(num, stelle) -> li.textaufgabeItem:
   z, e = stellen(num)
   kat = 'Kat1' if stelle == 'e' else 'Kat2'
@@ -85,33 +99,113 @@ def numpad(num, stelle) -> li.textaufgabeItem:
   return li.textaufgabeItem(kat, question, corr_str, correct)
 
 
-def multiitem(num, s=None, image=True) -> li.multipleChoiceItem:
-  STELLEN = LEN_TO_DIGITS[len(str(num))]
-  if s is None:
-    s = random.choice(STELLEN)
+# ------------------- Ganzzahlig Stelle von markierung bestimmen -------------------
+def multiitem(num, s=None, image=True, use_long=False) -> li.multipleChoiceItem:
+  STELLEN_MAP = {
+    2: (STELLEN_2_LANG if use_long else STELLEN_2),
+    3: (STELLEN_3_LANG if use_long else STELLEN_3),
+    4: (STELLEN_4_LANG if use_long else STELLEN_4),
+  }
   numstr = str(num)
-  index = len(numstr) - 1 - DIGIT_TO_INDEX[s]
-  formatted = bold_index(numstr, index)
+  L = len(numstr)
+  STELLEN = STELLEN_MAP[L]
+  stellen = range(1, L + 1)
+  if s is None:
+    s = random.choice(stellen)
+  index = L - 1 - s
 
-  if image:
-    question = f'Welche Stelle ist eingekreist: <br> {lhtml._levumi_size(lhtml._bold_span(formatted), 7)}'  # TODO: we use images for testing right now.
-  else:
-    question = 'Welche Stelle ist eingekreist?'
-  false_answers = li.false_answer(STELLEN, s, rand=True)
+  question = 'Welche Stelle ist eingekreist?'
+
+  false_answers, correct_answer = li.false_answer_ordered(STELLEN, STELLEN[s], reverse=True)
+
   return li.multipleChoiceItem(
     '1',
-    image_path=lu.create_circled_digit_image(num, index, OUTPUT_PATH+f'{num}_{index}.png') if image else '',
+    image_path=lu.create_circled_digit_image(num, index, OUTPUT_PATH + f'{num}_{index}.png'),
     question=question,
-    correct_answer=s,
+    correct_answer=correct_answer,
     false_answers=false_answers,
   )
 
 
-if __name__ == '__main__':
-  filename = 'examples/output/test_muli.csv'
+def rand_float(digits, decimals):
+  low = 10 ** (digits - 1)
+  high = 10**digits - 1
+  n = random.uniform(low, high)
+  return float(f'{n:.{decimals}f}')
 
+
+def multiitem_decimal(num: float, s=None, use_long=False):
+  numstr = str(num)
+  STELLEN = STELLEN_DEZIMAL_3
+  if s is None:
+    s = random.choice(STELLEN)
+  digit_label = s[0]
+  decimal_index = DEZIMAL_TO_INDEX[digit_label]
+
+  question = 'Welche Stelle nach dem Dezimalpunkt ist eingekreist?'
+
+  false_answers, correct_answer = li.false_answer_ordered(STELLEN, s, reverse=True)
+
+  imgname = f'{numstr.replace(".", "")}_{decimal_index}.png'
+  imgpath = lu.create_circled_decimal_digit_image(numstr, decimal_index, OUTPUT_PATH + imgname)
+
+  return li.multipleChoiceItem(
+    '1',
+    image_path=imgpath,
+    question=question,
+    correct_answer=correct_answer,
+    false_answers=false_answers,
+  )
+
+
+def generic_main():
+  config = {
+    'swz_3_kurz.csv': {'n': 3, 'use_long': False},
+    'swz_3_lang.csv': {'n': 3, 'use_long': True},
+    'swz_4_kurz.csv': {'n': 4, 'use_long': False},
+    'swz_4_lang.csv': {'n': 4, 'use_long': True},
+  }
+  NUM_ITEMS = 10
+  DIR = 'examples/output/'
+
+  samples_by_n = {}
+  digits_by_n = {}
+
+  for filename, kwargs in config.items():
+    n = kwargs['n']
+    use_long = kwargs['use_long']
+    if n not in samples_by_n:
+      if n == 3:
+        nums = lc.THREE_DIGIT_NUMS
+      elif n == 4:
+        nums = lc.FOUR_DIGIT_NUMS
+
+      samples_by_n[n] = random.sample(nums, NUM_ITEMS)
+
+      digits_by_n[n] = [random.choice(range(1, n + 1)) for _ in range(NUM_ITEMS)]
+
+    samples = samples_by_n[n]
+    digs = digits_by_n[n]
+
+    print(digs)
+    items = []
+    for n, d in zip(samples, digs):
+      item = multiitem(n, s=d - 1, image=True, use_long=use_long)
+      items.append(item)
+    li.write_items(items=items, filename=DIR + filename, mode='w')
+
+
+
+def main_dezimalzahlen():
+  NUM_ITEMS = 10
+  DIR = 'examples/output/'
   items = []
-  for i in range(20):
-    it = multiitem(random.choice(ALL_NUMS))
+  NUMS = [rand_float(1,3) for _ in range(NUM_ITEMS)]
+  for n in NUMS:
+    it = multiitem_decimal(n)
     items.append(it)
-  li.write_items(items=items, filename=filename, mode='w')
+  li.write_items(items=items, filename=DIR + 'swz_dezimal.csv', mode='w')
+
+
+if __name__ == '__main__':
+  main_dezimalzahlen()
