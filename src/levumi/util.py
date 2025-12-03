@@ -36,24 +36,17 @@ def create_circled_decimal_digit_image(
   number, decimal_index: int, output_path='circled_digit.png', fullpath=False
 ) -> str:
   """
-  Create a PNG image of a number with the nth *decimal* digit circled.
-  Digits are evenly spaced and always the same visual size regardless
-  of the number length.
+  Create a PNG image of a number with the nth decimal digit circled.
 
   Parameters
   ----------
   number : float|str
-      The number to display. Can be "123.0456" or 123.0456.
-  decimal_index : int
-      1-based index of the digit *after* the decimal point to circle.
+      The number to display. E.g. "123.0456" or 123.0456.
   """
   import matplotlib.pyplot as plt
   from matplotlib.patches import Ellipse
   import os
 
-  # if isinstance(number, float):
-  #   text = format(number, 'f')
-  # else:
   text = str(number)
 
   if '.' not in text:
@@ -112,13 +105,11 @@ def create_circled_decimal_digit_image(
   return output_path if fullpath else name
 
 
-# probably not optimal
 def create_circled_digit_image(
   number: int, nth: int, output_path='circled_digit.png', fullpath=False
 ) -> str:
   """
-  Create a PNG image of a number with the nth digit circled using Matplotlib.
-  Digits are evenly spaced and always the same visual size regardless of the number length.
+  Create a PNG image of a number with the nth digit
   """
   import matplotlib.pyplot as plt
   from matplotlib.patches import Ellipse
@@ -176,6 +167,4 @@ def create_circled_digit_image(
 
 
 if __name__ == '__main__':
-  # create_circled_digit_image(2134, 4, '1.png')
-  # create_circled_digit_image(123456789, 4)
   create_circled_decimal_digit_image(123.24, 2, "decimal.png")

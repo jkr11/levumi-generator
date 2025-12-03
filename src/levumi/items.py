@@ -69,9 +69,8 @@ class LevumiItem(ABC):
         >>> item = SomeConcreteLevumiItem(...)
         >>> item.write('output.csv', mode='w')
     """
-    _, ext = filename.split(
-      '.'
-    )  # Use os.path here? But we do not want to allow subdirs, so wed have to split differently for windows and unix. Unless os.path does that automatically.
+    _, ext = filename.split('.')
+    # Use os.path here? Also consider this might not work on windows.
     if ext.lower() != 'csv':
       raise ValueError(f'Can only write to csv files, but was {filename} with extension {ext}')
     if '\n' in ''.join(it for it in self.to_item_tuple()):
@@ -226,7 +225,7 @@ class multipleChoiceItem(LevumiItem):
     """
     Converts a multiple choice test to a teacher centric test where the only answer choices are 1 : correct and 0 : false.
     """
-    self.correct_answer = str(1)  # TODO: does this need to be a button?
+    self.correct_answer = str(1)  # TODO: does this need to be a button? i dont think so.
     self.false_answers = str(0)
 
   def validate_question(self, question: str) -> None:
@@ -235,9 +234,9 @@ class multipleChoiceItem(LevumiItem):
     html_utils.validate_html(question)
 
   def validate_image_path(self, image_path: str) -> None:
-    valid_extensions = ['gif','png','jpg']
+    valid_extensions = ['gif', 'png', 'jpg']
     if image_path == '':
-      return
+      raise ValueError('image path is empty.')
 
     if not isinstance(image_path, str):
       raise ValueError('image path must be string')
@@ -260,11 +259,12 @@ class multipleChoiceItem(LevumiItem):
     return str(self.to_item_tuple())
 
 
-# TODO: will this ever be an excercise category? yes now with matrix tests.
-class multipleChoiceSelectItem(LevumiItem): 
+# TODO: for matrix tests.
+class multipleChoiceSelectItem(LevumiItem):
   pass
 
 
+# TODO: link this to the tts module.
 class audioTestItem(LevumiItem):
   pass
 
@@ -300,28 +300,28 @@ class ButtonStyles(str, Enum):
 # make a class for each button?
 class Buttons:
   @classmethod
-  def button_template(self, answer: str, index: int, style=None) -> str:
+  def button_template(cls, answer: str, index: int, style=None) -> str:
     if style is not None:
       return f'{{"text" : "{answer}", "index": {index}}}'
     else:
       return f'{{"text" : "{answer}", "index": {index}, "style":"{style}"}}'
 
   @classmethod
-  def indexed_button(self, answer: str, index: int) -> str:
-    return self.button_template(answer, index)
+  def indexed_button(cls, answer: str, index: int) -> str:
+    return cls.button_template(answer, index)
 
   @classmethod
-  def empty_button(self, index: int) -> str:
-    return self.indexed_button(EMPTY_CHAR_U2003, index)
+  def empty_button(cls, index: int) -> str:
+    return cls.indexed_button(EMPTY_CHAR_U2003, index)
 
   @classmethod
-  def red_button(self, answer: str, index: int) -> str:
-    return self.button_template(answer, index, ButtonStyles.danger.value)
+  def red_button(cls, answer: str, index: int) -> str:
+    return cls.button_template(answer, index, ButtonStyles.danger.value)
 
   # TODO: check if this is blue or green
   @classmethod
-  def blue_button(self, answer: str, index: int) -> str:
-    return self.button_template(answer, index, ButtonStyles.success.value)
+  def blue_button(cls, answer: str, index: int) -> str:
+    return cls.button_template(answer, index, ButtonStyles.success.value)
 
 
 # completely handle rand over the frontend for multiple choice, but keep it here for
@@ -384,32 +384,16 @@ def write_items(items: Sequence[LevumiItem], filename: str, mode='a') -> None:
     item.write(filename=filename, mode='a')
 
 
-# TODO: just use inheritance?
-T = TypeVar('T')
-
-
-class LevumiTest[T]:
-  """
-  Holds a List of [T]items.
-  """
-
-  items: List[T]
-
-  @abstractmethod
-  def read_test_from_csv(self, filename) -> None: ...
-
-
-# Todo: implement
 class Parser:
   @classmethod
-  def parse_csv(cls, filename : str) -> Generator[List[str], Any, None]:
+  def parse_csv(cls, filename: str) -> Generator[List[str], Any, None]:
     with open(filename, 'r') as f:
       for line in f:
         row = line.strip().split(';')
         yield row
 
   @classmethod
-  def parse_multiple_choice(cls, filename : str) -> List[multipleChoiceItem]:
+  def parse_multiple_choice(cls, filename: str) -> List[multipleChoiceItem]:
     items = []
     for row in cls.parse_csv(filename):
       assert len(row) == 5, 'Unidentified test: there must be exactly 5 rows for multiple choice'
@@ -426,8 +410,8 @@ class Parser:
       )
     return items
 
-  @classmethod #todo: test
-  def parse_mathe(cls, filename : str) -> List[mathItem]:
+  @classmethod  # todo: test
+  def parse_mathe(cls, filename: str) -> List[mathItem]:
     items = []
     for row in cls.parse_csv(filename):
       assert len(row) == 6
@@ -445,13 +429,13 @@ class Parser:
     return items
 
   @classmethod
-  def parse_audio(cls, filename : str) -> List[audioTestItem]: ...
+  def parse_audio(cls, filename: str) -> List[audioTestItem]: ...
 
   @classmethod
-  def parse_textaufgabe(cls, filename : str) -> List[textaufgabeItem]: ...
+  def parse_textaufgabe(cls, filename: str) -> List[textaufgabeItem]: ...
 
 
-# TODO: implement conversions, for example from mc -> Textaufgabe.
+# TODO: implement conversions, for example from mc -> Textaufgabe. Or mc normal -> Lehrertest.
 
 if __name__ == '__main__':
   res = Parser.parse_multiple_choice(filename='examples/output/test_muli.csv')
