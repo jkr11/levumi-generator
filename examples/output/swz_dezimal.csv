@@ -1,10 +1,50 @@
-1;2809_3.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Tausendstel", "index": 1, "style":"None"};{"text" : "Hundertstel", "index": 2, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
-1;6424_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 3, "style":"None"};{"text" : "Tausendstel", "index": 1, "style":"None"}|{"text" : "Hundertstel", "index": 2, "style":"None"}
-1;1391_3.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Tausendstel", "index": 1, "style":"None"};{"text" : "Hundertstel", "index": 2, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
-1;476_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 3, "style":"None"};{"text" : "Tausendstel", "index": 1, "style":"None"}|{"text" : "Hundertstel", "index": 2, "style":"None"}
-1;8336_3.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Tausendstel", "index": 1, "style":"None"};{"text" : "Hundertstel", "index": 2, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
-1;7166_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 2, "style":"None"};{"text" : "Tausendstel", "index": 1, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
-1;8075_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 3, "style":"None"};{"text" : "Tausendstel", "index": 1, "style":"None"}|{"text" : "Hundertstel", "index": 2, "style":"None"}
-1;6049_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 2, "style":"None"};{"text" : "Tausendstel", "index": 1, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
-1;574_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 2, "style":"None"};{"text" : "Tausendstel", "index": 1, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
-1;4887_3.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Tausendstel", "index": 1, "style":"None"};{"text" : "Hundertstel", "index": 2, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
+1;754_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 2, "style":"None"};{"text" : "Hundertstel", "index": 1, "style":"None"}
+1;352_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 1, "style":"None"};{"text" : "Zehntel", "index": 2, "style":"None"}
+1;956_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 2, "style":"None"};{"text" : "Hundertstel", "index": 1, "style":"None"}
+1;978_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 2, "style":"None"};{"text" : "Hundertstel", "index": 1, "style":"None"}
+1;725_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 1, "style":"None"};{"text" : "Zehntel", "index": 2, "style":"None"}
+1;122_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 2, "style":"None"};{"text" : "Hundertstel", "index": 1, "style":"None"}
+1;300_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 1, "style":"None"};{"text" : "Zehntel", "index": 2, "style":"None"}
+1;306_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 2, "style":"None"};{"text" : "Hundertstel", "index": 1, "style":"None"}
+1;329_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 2, "style":"None"};{"text" : "Hundertstel", "index": 1, "style":"None"}
+1;794_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 1, "style":"None"};{"text" : "Zehntel", "index": 2, "style":"None"}
+1;4334_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 2, "style":"None"};{"text" : "Hundertstel", "index": 1, "style":"None"}
+1;1833_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 1, "style":"None"};{"text" : "Zehntel", "index": 2, "style":"None"}
+1;5842_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 2, "style":"None"};{"text" : "Hundertstel", "index": 1, "style":"None"}
+1;7639_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 1, "style":"None"};{"text" : "Zehntel", "index": 2, "style":"None"}
+1;3785_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 2, "style":"None"};{"text" : "Hundertstel", "index": 1, "style":"None"}
+1;9427_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 2, "style":"None"};{"text" : "Hundertstel", "index": 1, "style":"None"}
+1;3265_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 2, "style":"None"};{"text" : "Hundertstel", "index": 1, "style":"None"}
+1;3880_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 2, "style":"None"};{"text" : "Hundertstel", "index": 1, "style":"None"}
+1;7964_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 1, "style":"None"};{"text" : "Zehntel", "index": 2, "style":"None"}
+1;6516_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 1, "style":"None"};{"text" : "Zehntel", "index": 2, "style":"None"}
+1;14549_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 1, "style":"None"};{"text" : "Zehntel", "index": 2, "style":"None"}
+1;62479_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 2, "style":"None"};{"text" : "Hundertstel", "index": 1, "style":"None"}
+1;83163_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 1, "style":"None"};{"text" : "Zehntel", "index": 2, "style":"None"}
+1;31563_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 1, "style":"None"};{"text" : "Zehntel", "index": 2, "style":"None"}
+1;43720_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 2, "style":"None"};{"text" : "Hundertstel", "index": 1, "style":"None"}
+1;46825_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 1, "style":"None"};{"text" : "Zehntel", "index": 2, "style":"None"}
+1;36694_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 1, "style":"None"};{"text" : "Zehntel", "index": 2, "style":"None"}
+1;29471_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 2, "style":"None"};{"text" : "Hundertstel", "index": 1, "style":"None"}
+1;14986_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 2, "style":"None"};{"text" : "Hundertstel", "index": 1, "style":"None"}
+1;13711_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 2, "style":"None"};{"text" : "Hundertstel", "index": 1, "style":"None"}
+1;5604_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 2, "style":"None"};{"text" : "Tausendstel", "index": 1, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
+1;2503_3.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Tausendstel", "index": 1, "style":"None"};{"text" : "Hundertstel", "index": 2, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
+1;5950_3.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Tausendstel", "index": 1, "style":"None"};{"text" : "Hundertstel", "index": 2, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
+1;2900_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 3, "style":"None"};{"text" : "Tausendstel", "index": 1, "style":"None"}|{"text" : "Hundertstel", "index": 2, "style":"None"}
+1;2842_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 3, "style":"None"};{"text" : "Tausendstel", "index": 1, "style":"None"}|{"text" : "Hundertstel", "index": 2, "style":"None"}
+1;3616_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 3, "style":"None"};{"text" : "Tausendstel", "index": 1, "style":"None"}|{"text" : "Hundertstel", "index": 2, "style":"None"}
+1;8578_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 3, "style":"None"};{"text" : "Tausendstel", "index": 1, "style":"None"}|{"text" : "Hundertstel", "index": 2, "style":"None"}
+1;9928_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 2, "style":"None"};{"text" : "Tausendstel", "index": 1, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
+1;9796_3.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Tausendstel", "index": 1, "style":"None"};{"text" : "Hundertstel", "index": 2, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
+1;5629_3.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Tausendstel", "index": 1, "style":"None"};{"text" : "Hundertstel", "index": 2, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
+1;31026_3.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Tausendstel", "index": 1, "style":"None"};{"text" : "Hundertstel", "index": 2, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
+1;83259_3.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Tausendstel", "index": 1, "style":"None"};{"text" : "Hundertstel", "index": 2, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
+1;60832_3.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Tausendstel", "index": 1, "style":"None"};{"text" : "Hundertstel", "index": 2, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
+1;61742_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 2, "style":"None"};{"text" : "Tausendstel", "index": 1, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
+1;66570_1.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Zehntel", "index": 3, "style":"None"};{"text" : "Tausendstel", "index": 1, "style":"None"}|{"text" : "Hundertstel", "index": 2, "style":"None"}
+1;87599_3.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Tausendstel", "index": 1, "style":"None"};{"text" : "Hundertstel", "index": 2, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
+1;46313_3.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Tausendstel", "index": 1, "style":"None"};{"text" : "Hundertstel", "index": 2, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
+1;89920_3.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Tausendstel", "index": 1, "style":"None"};{"text" : "Hundertstel", "index": 2, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
+1;61835_3.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Tausendstel", "index": 1, "style":"None"};{"text" : "Hundertstel", "index": 2, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}
+1;57103_2.png;Welche Stelle nach dem Dezimalpunkt ist eingekreist?;{"text" : "Hundertstel", "index": 2, "style":"None"};{"text" : "Tausendstel", "index": 1, "style":"None"}|{"text" : "Zehntel", "index": 3, "style":"None"}

@@ -131,12 +131,23 @@ def rand_float(digits, decimals):
   low = 10 ** (digits - 1)
   high = 10**digits - 1
   n = random.uniform(low, high)
-  return float(f'{n:.{decimals}f}')
+  n = round(n,decimals)
+  return n
 
 
-def multiitem_decimal(num: float, s=None, use_long=False):
-  numstr = str(num)
-  STELLEN = STELLEN_DEZIMAL_3
+def multiitem_decimal(numstr: float|str, s=None, use_long=False) -> li.multipleChoiceItem:
+  if isinstance(numstr, float):
+    numstr = str(numstr)
+  print(f"USING NUM: {numstr}")
+  _,n = numstr.split(".")
+  n_decimals = len(n)
+  print(n_decimals)
+  STELLEN_DEZIMAL_MAP = {
+    2 : STELLEN_DEZIMAL_2,
+    3 : STELLEN_DEZIMAL_3,
+    4 : STELLEN_DEZIMAL_4
+  }
+  STELLEN = STELLEN_DEZIMAL_MAP[n_decimals]
   if s is None:
     s = random.choice(STELLEN)
   digit_label = s[0]
@@ -195,17 +206,36 @@ def generic_main():
     li.write_items(items=items, filename=DIR + filename, mode='w')
 
 
+CAT_MAP_DECIMAL = {
+  1: {'vk': 1, 'nk': 2},
+  2: {'vk': 2, 'nk': 2},
+  3: {'vk': 3, 'nk': 2},
+  4: {'vk': 1, 'nk': 3},
+  5: {'vk': 2, 'nk': 3},
+  6: {'vk': 3, 'nk': 3},
+  #7: {'vk': 1, 'nk': 4},
+  #8: {'vk': 2, 'nk': 4},
+}
 
-def main_dezimalzahlen():
+
+def rand_float_str(digits, decimals):
+    int_part = random.randint(10**(digits-1), 10**digits - 1)
+    frac_part = random.randint(0, 10**decimals - 1)
+    return f"{int_part}.{frac_part:0{decimals}d}"
+
+def main_dezimalzahlen(cat):
   NUM_ITEMS = 10
   DIR = 'examples/output/'
   items = []
-  NUMS = [rand_float(1,3) for _ in range(NUM_ITEMS)]
+  vk = CAT_MAP_DECIMAL[cat]["vk"]
+  nk = CAT_MAP_DECIMAL[cat]["nk"]
+  NUMS = [rand_float_str(vk, nk) for _ in range(NUM_ITEMS)]
   for n in NUMS:
     it = multiitem_decimal(n)
     items.append(it)
-  li.write_items(items=items, filename=DIR + 'swz_dezimal.csv', mode='w')
+  li.write_items(items=items, filename=DIR + 'swz_dezimal.csv', mode='a')
 
 
 if __name__ == '__main__':
-  main_dezimalzahlen()
+  for i in range(1,6):
+    main_dezimalzahlen(i)

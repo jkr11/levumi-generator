@@ -235,6 +235,7 @@ class multipleChoiceItem(LevumiItem):
     html_utils.validate_html(question)
 
   def validate_image_path(self, image_path: str) -> None:
+    valid_extensions = ['gif','png','jpg']
     if image_path == '':
       return
 
@@ -252,15 +253,15 @@ class multipleChoiceItem(LevumiItem):
         f'image_path must be as follows: Name.Extension, where extension is int [.JPG, .PNG, .GIF] but was {image_path}'
       )
     _, ext = split
-    if ext.lower() not in ['jpg', 'png', 'gif']:
-      raise ValueError(f'file extension must be in [.jpg, .png, .gif] but was .{ext}')
+    if ext.lower() not in valid_extensions:
+      raise ValueError(f'file extension must be in {valid_extensions} but was .{ext}')
 
   def __str__(self) -> str:
     return str(self.to_item_tuple())
 
 
-# TODO: will this ever be an excercise category?
-class multipleChoiceSelectItem(LevumiItem):
+# TODO: will this ever be an excercise category? yes now with matrix tests.
+class multipleChoiceSelectItem(LevumiItem): 
   pass
 
 
@@ -425,7 +426,7 @@ class Parser:
       )
     return items
 
-  @classmethod
+  @classmethod #todo: test
   def parse_mathe(cls, filename : str) -> List[mathItem]:
     items = []
     for row in cls.parse_csv(filename):
