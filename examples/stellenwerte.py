@@ -3,8 +3,6 @@ from levumi.math import digit
 import levumi.items as li
 import levumi.constants as lc
 import levumi.util as lu
-from levumi.util import bold_index
-import levumi.html_utils as lhtml
 
 OUTPUT_PATH = 'examples/bilder/stellenwerte/'
 
@@ -65,24 +63,7 @@ def stellen(n) -> tuple[int, int]:
   e = digit(n, 0)
   return z, e
 
-
 @DeprecationWarning
-def item(num: int, stelle: int) -> li.multipleChoiceItem:
-  z, e = stellen(num)
-  kat = 'Kat1' if stelle == 'e' else 'Kat2'
-  if stelle == 'e':
-    question = f"Welche Ziffer hat den Stellenwert Einer? <br> <b class='levumi-7xl'>{z} {e}</b>"
-    correct = li.Buttons.empty_button(2)
-    false = li.Buttons.empty_button(1)
-  else:
-    question = f"Welche Ziffer hat den Stellenwert Zehner? <br> <b class='levumi-7xl'>{z} {e}</b>"
-    correct = li.Buttons.empty_button(1)
-    false = li.Buttons.empty_button(2)
-
-  return li.multipleChoiceItem(kat, question=question, correct_answer=correct, false_answers=false)
-
-
-# TODO: convert to multiitem answer
 def numpad(num, stelle) -> li.textaufgabeItem:
   z, e = stellen(num)
   kat = 'Kat1' if stelle == 'e' else 'Kat2'
@@ -99,7 +80,6 @@ def numpad(num, stelle) -> li.textaufgabeItem:
   return li.textaufgabeItem(kat, question, corr_str, correct)
 
 
-# ------------------- Ganzzahlig Stelle von markierung bestimmen -------------------
 def multiitem(num, s=None, image=True, use_long=False) -> li.multipleChoiceItem:
   STELLEN_MAP = {
     2: (STELLEN_2_LANG if use_long else STELLEN_2),
@@ -213,8 +193,6 @@ CAT_MAP_DECIMAL = {
   4: {'vk': 1, 'nk': 3},
   5: {'vk': 2, 'nk': 3},
   6: {'vk': 3, 'nk': 3},
-  #7: {'vk': 1, 'nk': 4},
-  #8: {'vk': 2, 'nk': 4},
 }
 
 
