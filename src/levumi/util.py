@@ -42,6 +42,10 @@ def create_circled_decimal_digit_image(
   ----------
   number : float|str
       The number to display. E.g. "123.0456" or 123.0456.
+  fullpath : whether to return the full path with directories or only the name of the file for the csv
+
+  Returns
+    filename of the file written to.
   """
   import matplotlib.pyplot as plt
   from matplotlib.patches import Ellipse
@@ -167,4 +171,4 @@ def create_circled_digit_image(
 
 
 if __name__ == '__main__':
-  create_circled_decimal_digit_image(123.24, 2, "decimal.png")
+  create_circled_decimal_digit_image(123.24, 2, 'decimal.png')

@@ -30,7 +30,7 @@ STELLEN_4 = STELLEN_3 + ['T']
 LEN_TO_DIGITS = {
   2: STELLEN_2,
   3: STELLEN_3,
-  4: STELLEN_4,
+  4: STELLEN_4, 
 }
 
 
@@ -55,7 +55,7 @@ def stelle(x: int, s: str) -> int:
   elif s == 't':
     return digit(x, 3)
   else:
-    raise ValueError(f'{s} not supported')
+    raise ValueError(f'Digit {s} not supported')
 
 
 def stellen(n) -> tuple[int, int]:
@@ -197,9 +197,9 @@ CAT_MAP_DECIMAL = {
 
 
 def rand_float_str(digits, decimals):
-    int_part = random.randint(10**(digits-1), 10**digits - 1)
-    frac_part = random.randint(0, 10**decimals - 1)
-    return f"{int_part}.{frac_part:0{decimals}d}"
+  int_part = random.randint(10**(digits-1), 10**digits - 1)
+  frac_part = random.randint(0, 10**decimals - 1)
+  return f"{int_part}.{frac_part:0{decimals}d}"
 
 def main_dezimalzahlen(cat):
   NUM_ITEMS = 10
